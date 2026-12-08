@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/global.css';
+import { LifeInWeeksApp } from '../components/LifeInWeeksApp';
+
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Life in Weeks — Wallpaper Kalender Hidup</title>
+    <meta
+      name="description"
+      content="Ubah tanggal lahir dan target usia menjadi visualisasi minggu hidup lalu unduh sebagai wallpaper PNG beresolusi tinggi untuk lockscreen HP dan desktop. 100% lokal di browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-[var(--color-rule)] bg-[var(--color-paper)]">
+      <div class="wrap py-5 sm:py-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <a
+            href="https://syahravi.id"
+            class="mono text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
+          >
+            SYAHRAVI
+          </a>
+          <span class="mono text-[var(--color-muted)]">weeks.syahravi.id</span>
+        </div>
+
+        <h1 class="text-[clamp(2rem,4vw+0.75rem,3.25rem)] font-extrabold tracking-tight text-[var(--color-ink)]">
+          My Life in Weeks<span class="text-[var(--color-accent)]">.</span>
+        </h1>
+        <p class="mt-2 max-w-[60ch] text-base text-[var(--color-muted)]">
+          Lihat hidupmu dalam minggu, lalu unduh jadi pengingat harian di layar HP atau desktop.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap flex-1 py-6 sm:py-8">
+      <LifeInWeeksApp client:load />
+    </main>
+
+    <footer class="border-t border-[var(--color-rule)] bg-[var(--color-paper)]">
+      <div class="wrap flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-[var(--color-muted)]">
+        <p>
+          &copy; {currentYear} syahravi.id &middot; Semua hitungan &amp; gambar diproses lokal di perangkatmu
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
