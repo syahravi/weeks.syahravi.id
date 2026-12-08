@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  Sumber ikon PNG (apple-touch-icon, icon-192, icon-512, favicon-32).
+  Dirender oleh scripts/render-brand-assets.mjs. Glyph sama dengan public/favicon.svg,
+  tetap di dalam 60% tengah kanvas agar aman untuk topeng ikon (maskable).
+-->
+<meta charset="utf-8" />
+<style>
+  @import url("../tokens.css");
+  html, body { margin: 0; width: 100vw; height: 100vh; background: var(--bg, var(--color-paper)); }
+  body { display: grid; place-items: center; }
+  svg { width: var(--glyph, 60%); height: auto; display: block; }
+  .p { fill: var(--color-ink); }
+  .f { fill: var(--color-ink); fill-opacity: .25; }
+  .c { fill: var(--color-accent); }
+</style>
+<body>
+  <svg viewBox="0 0 32 32" fill="none" id="g"></svg>
+  <script>
+    const q = new URLSearchParams(location.search);
+    if (q.get('bg') === 'none') document.documentElement.style.setProperty('--bg', 'transparent');
+    if (q.get('glyph')) document.documentElement.style.setProperty('--glyph', q.get('glyph'));
+    let s = '';
+    for (let i = 0; i < 16; i++) {
+      const x = 1 + (i % 4) * 8, y = 1 + Math.floor(i / 4) * 8;
+      const cls = i < 10 ? 'p' : i === 10 ? 'c' : 'f';
+      s += `<rect class="${cls}" x="${x}" y="${y}" width="6" height="6" rx="1.4"/>`;
+    }
+    document.getElementById('g').innerHTML = s;
+  </script>
+</body>

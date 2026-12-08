@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Sumber public/og-image.png (1200x630). Dirender oleh scripts/render-brand-assets.mjs
+  memakai tokens.css dan font self-hosted dari node_modules (tanpa request jaringan).
+  Grid kanan = miniatur wallpaper: 80 tahun x 52 minggu, usia 27 (contoh), minggu ini = aksen.
+-->
+<meta charset="utf-8" />
+<style>
+  @import url("../tokens.css");
+  @font-face {
+    font-family: "Inter Variable";
+    font-weight: 100 900;
+    src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-weight: 500;
+    src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; box-sizing: border-box; position: relative; overflow: hidden;
+    background: var(--color-paper); color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  .mono {
+    font-family: var(--font-mono); font-weight: 500; font-size: 22px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted);
+  }
+  .brand { position: absolute; left: 72px; top: 64px; color: var(--color-ink); }
+  h1 {
+    position: absolute; left: 72px; top: 128px; margin: 0;
+    font-family: var(--font-display); font-weight: 800; font-size: 116px;
+    line-height: 1; letter-spacing: -0.03em;
+  }
+  h1 i { font-style: normal; color: var(--color-accent); }
+  .rule { position: absolute; left: 72px; top: 378px; width: 120px; height: 6px; background: var(--color-ink); }
+  .tag {
+    position: absolute; left: 72px; top: 410px; margin: 0;
+    font-family: var(--font-serif); font-style: italic; font-size: 44px; line-height: 1.15;
+    color: var(--color-ink-2);
+  }
+  .url { position: absolute; left: 72px; bottom: 56px; }
+  canvas { position: absolute; right: 72px; top: 40px; }
+</style>
+<body>
+  <div class="mono brand">SYAHRAVI</div>
+  <h1>My Life<br />in Weeks<i>.</i></h1>
+  <div class="rule"></div>
+  <p class="tag">Lihat hidupmu dalam minggu,<br />pasang di layar HP dan desktop.</p>
+  <div class="mono url">WEEKS.SYAHRAVI.ID</div>
+  <canvas id="c" width="312" height="550"></canvas>
+  <script>
+    const css = getComputedStyle(document.documentElement);
+    const col = (n) => css.getPropertyValue(n).trim();
+    const ink = col('--color-ink'), accent = col('--color-accent'), future = col('--color-paper-3');
+    const ctx = document.getElementById('c').getContext('2d');
+    const passed = 27 * 52 + 14; // usia 27, minggu ke-15
+    const pitch = 6, cell = 4.4, decadeGap = 10;
+    for (let i = 0; i < 80 * 52; i++) {
+      const row = Math.floor(i / 52), x = (i % 52) * pitch;
+      const y = row * pitch + Math.floor(row / 10) * decadeGap;
+      ctx.fillStyle = i < passed ? ink : i === passed ? accent : future;
+      ctx.beginPath();
+      ctx.roundRect(x, y, cell, cell, 1.1);
+      ctx.fill();
+    }
+  </script>
+</body>

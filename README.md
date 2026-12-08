@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# My Life in Weeks
+
+[weeks.syahravi.id](https://weeks.syahravi.id): ubah tanggal lahir jadi grid minggu hidup, lalu unduh sebagai wallpaper PNG untuk HP dan desktop. Semua proses lokal di browser. Spesifikasi: `PRD-my-life-in-weeks.md`.
+
+Stack: Astro (statis) + React 19, Tailwind v4, Cloudflare Workers static assets.
+
+## Perintah
+
+| Perintah          | Fungsi                          |
+| :---------------- | :------------------------------ |
+| `pnpm install`    | Pasang dependensi               |
+| `pnpm dev`        | Dev server di `localhost:4321`  |
+| `pnpm build`      | Build ke `./dist/`              |
+| `pnpm test`       | Vitest (`weeks.ts`, `layout.ts`) |
+| `pnpm typecheck`  | `tsc --noEmit`                  |
+
+## Aset brand untuk sosmed
+
+`public/og-image.png` (1200×630), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`, dan `favicon.ico` dirender dari `scripts/og-image.html` dan `scripts/icon.html` (memakai `tokens.css` dan font self-hosted). `public/favicon.svg` dan `public/site.webmanifest` ditulis manual. Setelah mengubah salah satu sumber:
 
 ```sh
-pnpm create astro@latest -- --template minimal
+node scripts/render-brand-assets.mjs
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Butuh Edge atau Chrome; set `BROWSER=<path>` bila bukan lokasi default. Meta Open Graph, Twitter Card, dan JSON-LD ada di `src/layouts/Layout.astro`.

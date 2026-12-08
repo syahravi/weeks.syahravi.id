@@ -1,19 +1,14 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
-import '../styles/global.css';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Halaman Tidak Ditemukan — My Life in Weeks</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-  </head>
-  <body class="min-h-screen flex flex-col">
+<Layout
+  title="Halaman Tidak Ditemukan — My Life in Weeks"
+  description="Halaman yang kamu cari tidak ada. Kembali ke My Life in Weeks untuk membuat wallpaper kalender hidupmu."
+  noindex
+>
     <main class="wrap flex flex-1 flex-col items-start justify-center py-16">
       <p class="mono mb-3 text-[var(--color-accent-text)]">404 · Tidak Ditemukan</p>
       <h1 class="text-4xl font-extrabold text-[var(--color-ink)]">
@@ -26,5 +21,4 @@ import '../styles/global.css';
         Kembali ke My Life in Weeks
       </a>
     </main>
-  </body>
-</html>
+</Layout>
